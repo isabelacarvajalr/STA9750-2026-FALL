@@ -1,5 +1,23 @@
 ---
 title: "Final Individual Report: Cost of College for Low-Income Students"
 author: "Isabela Carvajal Rios"
+format:
+  html:
+    toc: true
+    code-fold: true
+    number-sections: true
+execute:
+  warning: false
+  message: false
 ---
-This report is in progress.
+
+## Introduction:
+teams oq
+
+my sq
+
+preview
+
+
+
+
