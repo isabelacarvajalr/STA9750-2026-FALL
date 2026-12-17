@@ -142,7 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">2</span> Setup</a></li>
   <li><a href="#data-acquisition" id="toc-data-acquisition" class="nav-link" data-scroll-target="#data-acquisition"><span class="header-section-number">3</span> Data acquisition</a></li>
   <li><a href="#cleaning-and-merging" id="toc-cleaning-and-merging" class="nav-link" data-scroll-target="#cleaning-and-merging"><span class="header-section-number">4</span> Cleaning and Merging</a></li>
-  <li><a href="#data-quality" id="toc-data-quality" class="nav-link" data-scroll-target="#data-quality"><span class="header-section-number">5</span> data Quality</a></li>
+  <li><a href="#data-quality" id="toc-data-quality" class="nav-link" data-scroll-target="#data-quality"><span class="header-section-number">5</span> Data Quality</a></li>
   <li><a href="#exploring-the-data" id="toc-exploring-the-data" class="nav-link" data-scroll-target="#exploring-the-data"><span class="header-section-number">6</span> Exploring the Data</a></li>
   <li><a href="#analysis-are-high-mobility-colleges-cheaper" id="toc-analysis-are-high-mobility-colleges-cheaper" class="nav-link" data-scroll-target="#analysis-are-high-mobility-colleges-cheaper"><span class="header-section-number">7</span> Analysis: Are High-Mobility Colleges Cheaper?</a></li>
   <li><a href="#checking-within-each-type-of-college" id="toc-checking-within-each-type-of-college" class="nav-link" data-scroll-target="#checking-within-each-type-of-college"><span class="header-section-number">8</span> Checking Within Each Type of College</a></li>
@@ -152,7 +152,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#limitations-1" id="toc-limitations-1" class="nav-link" data-scroll-target="#limitations-1"><span class="header-section-number">9.2</span> Limitations</a></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">10</span> Conclusion</a></li>
-  <li><a href="#ai-usage-statement" id="toc-ai-usage-statement" class="nav-link" data-scroll-target="#ai-usage-statement"><span class="header-section-number">11</span> AI Usage Statement</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">11</span> References</a></li>
+  <li><a href="#ai-usage-statement" id="toc-ai-usage-statement" class="nav-link" data-scroll-target="#ai-usage-statement"><span class="header-section-number">12</span> AI Usage Statement</a></li>
   </ul>
 </nav>
     </div>
@@ -203,7 +204,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <section id="approach" class="level4" data-number="1.0.1">
 <h4 data-number="1.0.1" class="anchored" data-anchor-id="approach"><span class="header-section-number">1.0.1</span> Approach:</h4>
-<p>We merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.</p>
+<p>I merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.</p>
 </section>
 <section id="findings" class="level4" data-number="1.0.2">
 <h4 data-number="1.0.2" class="anchored" data-anchor-id="findings"><span class="header-section-number">1.0.2</span> Findings:</h4>
@@ -308,10 +309,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>                                        <span class="st">"High mobility"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they wrre in different columns and that way have one column for the net price of both.</p>
+<p>In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they were in different columns and that way have one column for the net price of both.</p>
 </section>
 <section id="data-quality" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="data-quality"><span class="header-section-number">5</span> data Quality</h2>
+<h2 data-number="5" class="anchored" data-anchor-id="data-quality"><span class="header-section-number">5</span> Data Quality</h2>
 <p>Before analyzing the data I checked that the net prices made sense and also what data would be lost after doing the merge. I found that only 41 main campuses were missing a net price, and out of 2,202 colleges only 1,948 matched with the Scorecard, but this is because the institutions either closed or they merged with another college. Some colleges have very low prices and some even close to $0, but none have a negative price, which means the information looks reasonable and a close to $0 price can be due to some wealthy colleges covering most of the costs for low income students. After checking the data and cleaning/merging, I was left with a sample of 1,907 colleges.</p>
 <div class="cell">
 <details class="code-fold">
@@ -430,7 +431,7 @@ Figure&nbsp;1: Median net price after aid vs.&nbsp;sticker price, by sector
 </div>
 </div>
 </div>
-<p>In the chart above you can visualize what low-income families pay vs.&nbsp;the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities ($8,266 public, $19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and the Public universities provide the most aid.</p>
+<p>In the chart above you can visualize what low-income families pay vs.&nbsp;the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities ($8,266 public, $19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and Private non-profit universities provide the most aid.</p>
 </section>
 <section id="analysis-are-high-mobility-colleges-cheaper" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="analysis-are-high-mobility-colleges-cheaper"><span class="header-section-number">7</span> Analysis: Are High-Mobility Colleges Cheaper?</h2>
@@ -514,7 +515,7 @@ Table&nbsp;2: Net price by mobility tier (families earning $0-30k)
 </figure>
 </div>
 </div>
-<p>DESCRIPTION</p>
+<p>The table above shows the average net price for each mobility tier. Low-mobility colleges cost about $14,385, middle about $13,339, and high-mobility about $14,319. Now that we see the 95% confifence interval price ranges overlap in the 3 tiers, it is safe to conclude the prices are very similar and there is not any real difference between them for low-income families.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -542,7 +543,7 @@ Figure&nbsp;2: Average net price by mobility tier. Error bars show 95% confidenc
 </div>
 </div>
 </div>
-<p>DESCRIPTION</p>
+<p>The chart above shows the same results as the table, but easier to visualize. It breaks down if high-mobility colleges are more affordable to low-income students, and as you can see the bars for low-mobility and high-mobility are almost the same height with only $66 apart. The middle 50% tier bar is lower and that is because there are more public colleges and they are more affordable like we saw in the first chart. So the answer is <em>no</em>: high-mobility colleges are not more affordable for low-income students. They cost about the same as low-mobility colleges.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -659,7 +660,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 </figure>
 </div>
 </div>
-<p>DESCRIPTION</p>
+<p>To have a better idea of whether high-mobility colleges are cheaper than low-mobility colleges within the same type, I conducted the same thought process but instead of mixing all the 3 types of schools, I applied it to each type of college separately. public with public, private nonprofit with private nonprofit, and for-profit with for-profit. Public colleges cost about $7,700 to $8,600 no matter their mobility tier, and private nonprofits about $19,100 to $20,600. This shows that the big price difference is between public and private colleges, not between mobility tiers. Among private nonprofit and for-profit colleges, high-mobility ones were actually a little more expensive (for example, $20,629 vs.&nbsp;$19,157 for private nonprofits). So even when comparing similar colleges, high-mobility colleges are not cheaper, and the type of college, not its mobility, is what decides the price.</p>
 </section>
 <section id="discussion" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="discussion"><span class="header-section-number">9</span> Discussion</h2>
@@ -675,9 +676,21 @@ Table&nbsp;3: Median net price by sector and mobility tier
 </section>
 <section id="conclusion" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">10</span> Conclusion</h2>
+<p>To answer my question, low-income families earning $0-30k pay a median of $12,430 per year after aid, which is less than half of the sticker price. However, high-mobility colleges are not more affordable than other colleges. They cost about the same as low-mobility colleges, and the difference of only $66 is not significant (p = 0.91). Even when comparing colleges of the same type, high-mobility colleges were not cheaper.</p>
+<p>What really decides the price for low-income families is whether the college is public or private. Public colleges cost about $8,300 while private nonprofits cost about $19,400, so for a low-income student, choosing a public college makes a much bigger difference in cost than choosing a high-mobility college.</p>
+<p>For our team’s question <em>Which colleges actually help low-income students move up the income ladder today, and is it worth it once you factor in cost and debt?</em>, this means that the higher earnings students get from high-mobility colleges are not lost to higher prices. In the future, it would be interesting to look at prices by major, or to study whether free-tuition programs make high-mobility colleges more affordable.</p>
 </section>
-<section id="ai-usage-statement" class="level2" data-number="11">
-<h2 data-number="11" class="anchored" data-anchor-id="ai-usage-statement"><span class="header-section-number">11</span> AI Usage Statement</h2>
+<section id="references" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="references"><span class="header-section-number">11</span> References</h2>
+<ul>
+<li>Chetty, R., Friedman, J. N., Saez, E., Turner, N., &amp; Yagan, D. (2017). <em>Mobility report cards: The role of colleges in intergenerational mobility</em> (NBER Working Paper No.&nbsp;23618). National Bureau of Economic Research. https://doi.org/10.3386/w23618</li>
+<li>Opportunity Insights. (n.d.). <em>Data library</em> [Mobility Report Cards, Table 1]. https://opportunityinsights.org/data/</li>
+<li>Third Way. (2022). <em>Out with the old, in with the new: Rating higher ed by economic mobility</em>. https://www.thirdway.org/report/out-with-the-old-in-with-the-new-rating-higher-ed-by-economic-mobility</li>
+<li>U.S. Department of Education. (n.d.). <em>College Scorecard</em> [Most recent cohorts, institution-level data]. https://collegescorecard.ed.gov/data/</li>
+</ul>
+</section>
+<section id="ai-usage-statement" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="ai-usage-statement"><span class="header-section-number">12</span> AI Usage Statement</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1185,7 +1198,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary of Findings </span></span>
 <span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Approach: </span></span>
-<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>We merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>I merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.</span>
 <span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Findings: </span></span>
 <span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a></span>
@@ -1287,9 +1300,9 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-139"><a href="#cb11-139" aria-hidden="true" tabindex="-1"></a>                                        <span class="st">"High mobility"</span>)))</span>
 <span id="cb11-140"><a href="#cb11-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb11-141"><a href="#cb11-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-142"><a href="#cb11-142" aria-hidden="true" tabindex="-1"></a>In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they wrre in different columns and that way have one column for the net price of both. </span>
+<span id="cb11-142"><a href="#cb11-142" aria-hidden="true" tabindex="-1"></a>In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they were in different columns and that way have one column for the net price of both. </span>
 <span id="cb11-143"><a href="#cb11-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-144"><a href="#cb11-144" aria-hidden="true" tabindex="-1"></a><span class="fu">## data Quality</span></span>
+<span id="cb11-144"><a href="#cb11-144" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data Quality</span></span>
 <span id="cb11-145"><a href="#cb11-145" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-146"><a href="#cb11-146" aria-hidden="true" tabindex="-1"></a>Before analyzing the data I checked that the net prices made sense and also what data would be lost after doing the merge. I found that only 41 main campuses were missing a net price, and out of 2,202 colleges only 1,948 matched with the Scorecard, but this is because the institutions either closed or they merged with another college. Some colleges have very low prices and some even close to \$0, but none have a negative price, which means the information looks reasonable and a close to \$0 price can be due to some wealthy colleges covering most of the costs for low income students. After checking the data and cleaning/merging, I was left with a sample of 1,907 colleges.</span>
 <span id="cb11-147"><a href="#cb11-147" aria-hidden="true" tabindex="-1"></a></span>
@@ -1350,7 +1363,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-206"><a href="#cb11-206" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span>
 <span id="cb11-207"><a href="#cb11-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb11-208"><a href="#cb11-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-209"><a href="#cb11-209" aria-hidden="true" tabindex="-1"></a>In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities ($8,266 public, $19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and the Public universities provide the most aid.</span>
+<span id="cb11-209"><a href="#cb11-209" aria-hidden="true" tabindex="-1"></a>In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities (\$8,266 public, \$19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and Private non-profit universities provide the most aid.</span>
 <span id="cb11-210"><a href="#cb11-210" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-211"><a href="#cb11-211" aria-hidden="true" tabindex="-1"></a><span class="fu">## Analysis: Are High-Mobility Colleges Cheaper?</span></span>
 <span id="cb11-212"><a href="#cb11-212" aria-hidden="true" tabindex="-1"></a></span>
@@ -1383,7 +1396,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-241"><a href="#cb11-241" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
 <span id="cb11-242"><a href="#cb11-242" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb11-243"><a href="#cb11-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-244"><a href="#cb11-244" aria-hidden="true" tabindex="-1"></a>DESCRIPTION</span>
+<span id="cb11-244"><a href="#cb11-244" aria-hidden="true" tabindex="-1"></a>The table above shows the average net price for each mobility tier. Low-mobility colleges cost about \$14,385, middle about \$13,339, and high-mobility about \$14,319. Now that we see the 95% confifence interval price ranges overlap in the 3 tiers, it is safe to conclude the prices are very similar and there is not any real difference between them for low-income families. </span>
 <span id="cb11-245"><a href="#cb11-245" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-248"><a href="#cb11-248" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb11-249"><a href="#cb11-249" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-tiers</span></span>
@@ -1401,7 +1414,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-261"><a href="#cb11-261" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
 <span id="cb11-262"><a href="#cb11-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb11-263"><a href="#cb11-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-264"><a href="#cb11-264" aria-hidden="true" tabindex="-1"></a>DESCRIPTION</span>
+<span id="cb11-264"><a href="#cb11-264" aria-hidden="true" tabindex="-1"></a>The chart above shows the same results as the table, but easier to visualize. It breaks down if high-mobility colleges are more affordable to low-income students, and as you can see the bars for low-mobility and high-mobility are almost the same height with only \$66 apart. The middle 50% tier bar is lower and that is because there are more public colleges and they are more affordable like we saw in the first chart. So the answer is *no*: high-mobility colleges are not more affordable for low-income students. They cost about the same as low-mobility colleges. </span>
 <span id="cb11-265"><a href="#cb11-265" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-268"><a href="#cb11-268" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb11-269"><a href="#cb11-269" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: t-test</span></span>
@@ -1412,7 +1425,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-274"><a href="#cb11-274" aria-hidden="true" tabindex="-1"></a>t_result</span>
 <span id="cb11-275"><a href="#cb11-275" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb11-276"><a href="#cb11-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-277"><a href="#cb11-277" aria-hidden="true" tabindex="-1"></a>In the code above we get the T-test and it gave a result of p=0.91, this means that there is no significant difference between high-mobility and low-mobility colleges. As you can see both cost about the same with a very small monetary difference of \$66  between high-mobility and low-mobility colleges ($14,319 vs. $14,385). </span>
+<span id="cb11-277"><a href="#cb11-277" aria-hidden="true" tabindex="-1"></a>In the code above we get the T-test and it gave a result of p=0.91, this means that there is no significant difference between high-mobility and low-mobility colleges. As you can see both cost about the same with a very small monetary difference of \$66  between high-mobility and low-mobility colleges (\$14,319 vs. \$14,385). </span>
 <span id="cb11-278"><a href="#cb11-278" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-279"><a href="#cb11-279" aria-hidden="true" tabindex="-1"></a><span class="fu">## Checking Within Each Type of College</span></span>
 <span id="cb11-280"><a href="#cb11-280" aria-hidden="true" tabindex="-1"></a></span>
@@ -1430,7 +1443,7 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-294"><a href="#cb11-294" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span>
 <span id="cb11-295"><a href="#cb11-295" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb11-296"><a href="#cb11-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-297"><a href="#cb11-297" aria-hidden="true" tabindex="-1"></a>DESCRIPTION</span>
+<span id="cb11-297"><a href="#cb11-297" aria-hidden="true" tabindex="-1"></a>To have a better idea of whether high-mobility colleges are cheaper than low-mobility colleges within the same type, I conducted the same thought process but instead of mixing all the 3 types of schools, I applied it to each type of college separately. public with public, private nonprofit with private nonprofit, and for-profit with for-profit. Public colleges cost about \$7,700 to \$8,600 no matter their mobility tier, and private nonprofits about \$19,100 to \$20,600. This shows that the big price difference is between public and private colleges, not between mobility tiers. Among private nonprofit and for-profit colleges, high-mobility ones were actually a little more expensive (for example, \$20,629 vs. \$19,157 for private nonprofits). So even when comparing similar colleges, high-mobility colleges are not cheaper, and the type of college, not its mobility, is what decides the price.</span>
 <span id="cb11-298"><a href="#cb11-298" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-299"><a href="#cb11-299" aria-hidden="true" tabindex="-1"></a><span class="fu">## Discussion</span></span>
 <span id="cb11-300"><a href="#cb11-300" aria-hidden="true" tabindex="-1"></a></span>
@@ -1445,16 +1458,27 @@ Table&nbsp;3: Median net price by sector and mobility tier
 <span id="cb11-309"><a href="#cb11-309" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-310"><a href="#cb11-310" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
 <span id="cb11-311"><a href="#cb11-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-312"><a href="#cb11-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-312"><a href="#cb11-312" aria-hidden="true" tabindex="-1"></a>To answer my question, low-income families earning \$0-30k pay a median of \$12,430 per year after aid, which is less than half of the sticker price. However, high-mobility colleges are not more affordable than other colleges. They cost about the same as low-mobility colleges, and the difference of only \$66 is not significant (p = 0.91). Even when comparing colleges of the same type, high-mobility colleges were not cheaper.</span>
 <span id="cb11-313"><a href="#cb11-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-314"><a href="#cb11-314" aria-hidden="true" tabindex="-1"></a><span class="fu">## AI Usage Statement</span></span>
+<span id="cb11-314"><a href="#cb11-314" aria-hidden="true" tabindex="-1"></a>What really decides the price for low-income families is whether the college is public or private. Public colleges cost about \$8,300 while private nonprofits cost about \$19,400, so for a low-income student, choosing a public college makes a much bigger difference in cost than choosing a high-mobility college.</span>
 <span id="cb11-315"><a href="#cb11-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="AI Usage Statement" collapse="true"}</span>
+<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a>For our team's question *Which colleges actually help low-income students move up the income ladder today, and is it worth it once you factor in cost and debt?*, this means that the higher earnings students get from high-mobility colleges are not lost to higher prices. In the future, it would be interesting to look at prices by major, or to study whether free-tuition programs make high-mobility colleges more affordable.</span>
 <span id="cb11-317"><a href="#cb11-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-318"><a href="#cb11-318" aria-hidden="true" tabindex="-1"></a>I used Claude by Anthropic and Gemini to help me understand concepts and tools in depth and complete the R code. They also helped to fix errors, provide improvement suggestions, and point out spelling mistakes throughout the project. The report was written by me.</span>
-<span id="cb11-319"><a href="#cb11-319" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb11-320"><a href="#cb11-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-321"><a href="#cb11-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-318"><a href="#cb11-318" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb11-319"><a href="#cb11-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-320"><a href="#cb11-320" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chetty, R., Friedman, J. N., Saez, E., Turner, N., &amp; Yagan, D. (2017). *Mobility report cards: The role of colleges in intergenerational mobility* (NBER Working Paper No. 23618). National Bureau of Economic Research. https://doi.org/10.3386/w23618</span>
+<span id="cb11-321"><a href="#cb11-321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Opportunity Insights. (n.d.). *Data library* <span class="co">[</span><span class="ot">Mobility Report Cards, Table 1</span><span class="co">]</span>. https://opportunityinsights.org/data/</span>
+<span id="cb11-322"><a href="#cb11-322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Third Way. (2022). *Out with the old, in with the new: Rating higher ed by economic mobility*. https://www.thirdway.org/report/out-with-the-old-in-with-the-new-rating-higher-ed-by-economic-mobility</span>
+<span id="cb11-323"><a href="#cb11-323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>U.S. Department of Education. (n.d.). *College Scorecard* <span class="co">[</span><span class="ot">Most recent cohorts, institution-level data</span><span class="co">]</span>. https://collegescorecard.ed.gov/data/</span>
+<span id="cb11-324"><a href="#cb11-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-325"><a href="#cb11-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## AI Usage Statement</span></span>
+<span id="cb11-326"><a href="#cb11-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-327"><a href="#cb11-327" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="AI Usage Statement" collapse="true"}</span>
+<span id="cb11-328"><a href="#cb11-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-329"><a href="#cb11-329" aria-hidden="true" tabindex="-1"></a>I used Claude by Anthropic and Gemini to help me understand concepts and tools in depth and complete the R code. They also helped to fix errors, provide improvement suggestions, and point out spelling mistakes throughout the project. The report was written by me.</span>
+<span id="cb11-330"><a href="#cb11-330" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-331"><a href="#cb11-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-332"><a href="#cb11-332" aria-hidden="true" tabindex="-1"></a></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

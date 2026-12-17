@@ -137,7 +137,7 @@ In the code above I merged both the Scorecard and Chetty by matching the college
 
 ## Data Quality
 
-Before analyzing the data I checked that the net prices made sense and also what data would be lost after doing the merge. I found that only 41 main campuses were missing a net price, and out of 2,202 colleges only 1,948 matched with the Scorecard, but this is because the institutions either closed or they merged with another college. Some colleges have very low prices and some even close to \$0, but none have a negative price, which means the information looks reasonable and a close to \$0 price can be due to some wealthy colleges covering most of the costs for low income students. After checking the data and cleaning/merging, I was left with a sample of 1,907 colleges.
+Before analyzing the data I checked that the net prices made sense and also what data would be lost after doing the merge. I found that only 41 main campuses were missing a net price, and out of 2,202 colleges only 1,948 matched with the Scorecard, but this is because the institutions either closed or they merged with another college. Some colleges have very low prices and some even close to \$0, but none have a negative price, which means the information looks reasonable and a close to \$0 price can be due to some wealthy colleges covering most of the costs for low-income students. After checking the data and cleaning/merging, I was left with a sample of 1,907 colleges.
 
 ```{r}
 #| label: tbl-quality
@@ -196,7 +196,7 @@ ggplot(sector_long, aes(x = sector, y = price, fill = price_type)) +
   theme(legend.position = "top")
 ```
 
-In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities (\$8,266 public, \$19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and Private non-profit universities provide the most aid.
+In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities (\$8,266 public, \$19,359 private, \$23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and Private non-profit universities provide the most aid.
 
 ## Analysis: Are High-Mobility Colleges Cheaper?
 
@@ -208,7 +208,7 @@ I split the colleges into 3 tiers by mobility rate and then compared their net a
 
 ```{r}
 #| label: tbl-tiers
-#| tbl-cap: "Net price by mobility tier (families earning \$0-30k)"
+#| tbl-cap: "Net price by mobility tier (families earning $0-30k)"
 
 # Average net price per tier, with a 95% confidence interval
 by_tier <- cost_data |>
@@ -229,7 +229,7 @@ by_tier |>
   kable()
 ```
 
-The table above shows the average net price for each mobility tier. Low-mobility colleges cost about \$14,385, middle about \$13,339, and high-mobility about \$14,319. Now that we see the 95% confifence interval price ranges overlap in the 3 tiers, it is safe to conclude the prices are very similar and there is not any real difference between them for low-income families. 
+The table above shows the average net price for each mobility tier. Low-mobility colleges cost about \$14,385, middle about \$13,339, and high-mobility about \$14,319. Now that we see the 95% confidence interval price ranges overlap in the 3 tiers, it is safe to conclude the prices are very similar and there is not any real difference between them for low-income families. 
 
 ```{r}
 #| label: fig-tiers
