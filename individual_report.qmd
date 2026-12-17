@@ -5,6 +5,8 @@ format:
   html:
     toc: true
     code-fold: true
+    code-tools: true
+    code-summary: "Show code"
     number-sections: true
 execute:
   warning: false
@@ -47,7 +49,129 @@ The cost and the mobility of a college are not connected. A college can be good 
 The net price only covers first-time students who are full-time and receive aid, so transfer and part-time students are not taken into account. Also, Chetty’s data is reliable since it comes from tax records, but it covers people who went to college around 2000, so mobility today may be different. 
 :::
 
+## Setup
 
+I use the tidyverse for data cleaning and charts, scales to format dollar amounts, and knitr to make formatted tables.
+```{r}
+#| label: setup
+#| code-fold: show
+
+# Install any missing packages, then load them
+packages <- c("tidyverse", "scales", "knitr")
+missing  <- setdiff(packages, rownames(installed.packages()))
+if (length(missing) > 0) {
+  install.packages(missing, repos = "https://cloud.r-project.org")
+}
+
+library(tidyverse)
+library(scales)
+library(knitr)
+```
+
+## Data acquisition
+
+The data I used came from two sources:
+
+- **Chetty et al. (2017) Mobility Report Cards, Table 1.** A study done by Raj Chetty's research group using the tax records of people who went to college around 2000. Table 1 counts how many students come from low-income families (the bottom 20% of family income), what percentage of those students reach the top 20%, and each college's mobility rate.
+- **College Scorecard** from the US Department of Education (federal data on every college that receives federal aid). It takes IPEDS data, reorganizes it, and adds debt and earnings from other federal records. I used the net price after aid for families earning \$0-30k, the sticker price, and whether each college is public or private.
+
+The code downloads Chetty's Table 1 directly from the Opportunity Insights website. The Scorecard institution file is too large to download every time, so it was downloaded once from collegescorecard.ed.gov/data and saved in a local `data` folder.
+
+```{r}
+#| label: get-data
+
+# Create the data folder if it doesn't exist yet
+dir.create("data", showWarnings = FALSE)
+
+# Chetty Table 1: download from Opportunity Insights only if not already saved
+chetty_url  <- "https://opportunityinsights.org/wp-content/uploads/2018/03/mrc_table1.csv"
+chetty_file <- "data/mrc_table1.csv"
+if (!file.exists(chetty_file)) {
+  download.file(chetty_url, chetty_file, mode = "wb")
+}
+mrc1 <- read_csv(chetty_file, show_col_types = FALSE)
+
+# College Scorecard: "PrivacySuppressed" and "NULL" mean missing, so treat them as NA
+na_strings <- c("PrivacySuppressed", "NULL", "NA", "", "NaN")
+scorecard <- read_csv("data/Most-Recent-Cohorts-Institution.csv",
+                      na = na_strings, guess_max = 10000,
+                      show_col_types = FALSE) |>
+  select(UNITID, OPEID6, INSTNM, STABBR, CONTROL, MAIN,
+         NPT41_PUB, NPT41_PRIV, COSTT4_A)
+```
+
+## Cleaning and Merging
+
+```{r}
+#| label: clean-merge
+
+# Link Scorecard and Chetty on the shared college ID
+# (Scorecard calls it OPEID6, Chetty calls it super_opeid)
+merged <- scorecard |>
+  mutate(super_opeid = as.numeric(OPEID6)) |>
+  inner_join(mrc1, by = "super_opeid")
+
+# Keep one row per college: branch campuses share the main campus's ID
+# Combine net price: each school reports either a public or a private value
+cost_data <- merged |>
+  filter(MAIN == 1) |>
+  mutate(
+    net_price_low = coalesce(NPT41_PUB, NPT41_PRIV),
+    sector = case_when(CONTROL == 1 ~ "Public",
+                       CONTROL == 2 ~ "Private nonprofit",
+                       CONTROL == 3 ~ "For-profit")
+  ) |>
+  filter(!is.na(net_price_low), !is.na(mr_kq5_pq1))
+
+# Split colleges into mobility tiers (same split as the rest of the team)
+cost_data <- cost_data |>
+  mutate(mob_pct = percent_rank(mr_kq5_pq1),
+         tier = case_when(mob_pct <= 0.25 ~ "Low mobility",
+                          mob_pct >  0.75 ~ "High mobility",
+                          TRUE            ~ "Middle 50%"),
+         tier = factor(tier, levels = c("Low mobility", "Middle 50%",
+                                        "High mobility")))
+```
+
+In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they wrre in different columns and that way have one column for the net price of both. 
+
+## data Quality
+
+description
+
+```{r}
+#| label: tbl-quality
+#| tbl-cap: "Data quality checks"
+
+main_campuses <- merged |> filter(MAIN == 1)
+net_all <- coalesce(main_campuses$NPT41_PUB, main_campuses$NPT41_PRIV)
+
+quality_checks <- tibble(
+  Check = c("Chetty colleges in Table 1",
+            "Chetty colleges matched to the Scorecard",
+            "Main campuses missing a net price",
+            "Colleges reporting both a public and a private net price",
+            "Negative net prices",
+            "Net price higher than sticker price",
+            "Colleges in final analysis"),
+  Count = c(nrow(mrc1),
+            n_distinct(merged$super_opeid),
+            sum(is.na(net_all)),
+            sum(!is.na(main_campuses$NPT41_PUB) & !is.na(main_campuses$NPT41_PRIV)),
+            sum(net_all < 0, na.rm = TRUE),
+            sum(cost_data$net_price_low > cost_data$COSTT4_A, na.rm = TRUE),
+            nrow(cost_data))
+)
+
+kable(quality_checks, format.args = list(big.mark = ","))
+```
+
+## AI Usage Statement
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+
+I used Claude by Anthropic and Gemini to help me understand concepts and tools in depth and complete the R code. They also helped to fix errors, provide improvement suggestions, and point out spelling mistakes throughout the project. The report was written by me.
+:::
 
 
 
