@@ -31,7 +31,7 @@ The specific question I focused on was: *How much do students from low-income fa
 ## Summary of Findings 
 
 #### Approach: 
-We merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.
+I merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.
 
 #### Findings: 
 
@@ -133,9 +133,9 @@ cost_data <- cost_data |>
                                         "High mobility")))
 ```
 
-In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they wrre in different columns and that way have one column for the net price of both. 
+In the code above I merged both the Scorecard and Chetty by matching the college ID. In Scorecard it is called OPEID6, and in Chetty it is called super_opeid, but since this refers to the same ID I decided to match them so I had one cohesive dataset. After doing this I saw some colleges had more than one campus, so I kept only the main campus for each in order to make sure each college appears only once. Finally, I merged the net price column for public and private universities since they were in different columns and that way have one column for the net price of both. 
 
-## data Quality
+## Data Quality
 
 Before analyzing the data I checked that the net prices made sense and also what data would be lost after doing the merge. I found that only 41 main campuses were missing a net price, and out of 2,202 colleges only 1,948 matched with the Scorecard, but this is because the institutions either closed or they merged with another college. Some colleges have very low prices and some even close to \$0, but none have a negative price, which means the information looks reasonable and a close to \$0 price can be due to some wealthy colleges covering most of the costs for low income students. After checking the data and cleaning/merging, I was left with a sample of 1,907 colleges.
 
@@ -196,7 +196,7 @@ ggplot(sector_long, aes(x = sector, y = price, fill = price_type)) +
   theme(legend.position = "top")
 ```
 
-In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities ($8,266 public, $19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and the Public universities provide the most aid.
+In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities (\$8,266 public, \$19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and Private non-profit universities provide the most aid.
 
 ## Analysis: Are High-Mobility Colleges Cheaper?
 
@@ -208,7 +208,7 @@ I split the colleges into 3 tiers by mobility rate and then compared their net a
 
 ```{r}
 #| label: tbl-tiers
-#| tbl-cap: "Net price by mobility tier (families earning $0-30k)"
+#| tbl-cap: "Net price by mobility tier (families earning \$0-30k)"
 
 # Average net price per tier, with a 95% confidence interval
 by_tier <- cost_data |>
@@ -229,7 +229,7 @@ by_tier |>
   kable()
 ```
 
-DESCRIPTION
+The table above shows the average net price for each mobility tier. Low-mobility colleges cost about \$14,385, middle about \$13,339, and high-mobility about \$14,319. Now that we see the 95% confifence interval price ranges overlap in the 3 tiers, it is safe to conclude the prices are very similar and there is not any real difference between them for low-income families. 
 
 ```{r}
 #| label: fig-tiers
@@ -247,7 +247,7 @@ ggplot(by_tier, aes(x = tier, y = mean, fill = tier)) +
   theme_minimal(base_size = 12)
 ```
 
-DESCRIPTION
+The chart above shows the same results as the table, but easier to visualize. It breaks down if high-mobility colleges are more affordable to low-income students, and as you can see the bars for low-mobility and high-mobility are almost the same height with only \$66 apart. The middle 50% tier bar is lower and that is because there are more public colleges and they are more affordable like we saw in the first chart. So the answer is *no*: high-mobility colleges are not more affordable for low-income students. They cost about the same as low-mobility colleges. 
 
 ```{r}
 #| label: t-test
@@ -258,7 +258,7 @@ t_result <- t.test(net_price_low ~ tier,
 t_result
 ```
 
-In the code above we get the T-test and it gave a result of p=0.91, this means that there is no significant difference between high-mobility and low-mobility colleges. As you can see both cost about the same with a very small monetary difference of \$66  between high-mobility and low-mobility colleges ($14,319 vs. $14,385). 
+In the code above we get the T-test and it gave a result of p=0.91, this means that there is no significant difference between high-mobility and low-mobility colleges. As you can see both cost about the same with a very small monetary difference of \$66  between high-mobility and low-mobility colleges (\$14,319 vs. \$14,385). 
 
 ## Checking Within Each Type of College
 
@@ -276,7 +276,7 @@ cost_data |>
   kable()
 ```
 
-DESCRIPTION
+To have a better idea of whether high-mobility colleges are cheaper than low-mobility colleges within the same type, I conducted the same thought process but instead of mixing all the 3 types of schools, I applied it to each type of college separately. public with public, private nonprofit with private nonprofit, and for-profit with for-profit. Public colleges cost about \$7,700 to \$8,600 no matter their mobility tier, and private nonprofits about \$19,100 to \$20,600. This shows that the big price difference is between public and private colleges, not between mobility tiers. Among private nonprofit and for-profit colleges, high-mobility ones were actually a little more expensive (for example, \$20,629 vs. \$19,157 for private nonprofits). So even when comparing similar colleges, high-mobility colleges are not cheaper, and the type of college, not its mobility, is what decides the price.
 
 ## Discussion
 
@@ -291,7 +291,18 @@ So after analyzing the cost, since high-mobility colleges don't cost more to low
 
 ## Conclusion
 
+To answer my question, low-income families earning \$0-30k pay a median of \$12,430 per year after aid, which is less than half of the sticker price. However, high-mobility colleges are not more affordable than other colleges. They cost about the same as low-mobility colleges, and the difference of only \$66 is not significant (p = 0.91). Even when comparing colleges of the same type, high-mobility colleges were not cheaper.
 
+What really decides the price for low-income families is whether the college is public or private. Public colleges cost about \$8,300 while private nonprofits cost about \$19,400, so for a low-income student, choosing a public college makes a much bigger difference in cost than choosing a high-mobility college.
+
+For our team's question *Which colleges actually help low-income students move up the income ladder today, and is it worth it once you factor in cost and debt?*, this means that the higher earnings students get from high-mobility colleges are not lost to higher prices. In the future, it would be interesting to look at prices by major, or to study whether free-tuition programs make high-mobility colleges more affordable.
+
+## References
+
+- Chetty, R., Friedman, J. N., Saez, E., Turner, N., & Yagan, D. (2017). *Mobility report cards: The role of colleges in intergenerational mobility* (NBER Working Paper No. 23618). National Bureau of Economic Research. https://doi.org/10.3386/w23618
+- Opportunity Insights. (n.d.). *Data library* [Mobility Report Cards, Table 1]. https://opportunityinsights.org/data/
+- Third Way. (2022). *Out with the old, in with the new: Rating higher ed by economic mobility*. https://www.thirdway.org/report/out-with-the-old-in-with-the-new-rating-higher-ed-by-economic-mobility
+- U.S. Department of Education. (n.d.). *College Scorecard* [Most recent cohorts, institution-level data]. https://collegescorecard.ed.gov/data/
 
 ## AI Usage Statement
 
