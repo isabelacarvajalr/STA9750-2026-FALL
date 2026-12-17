@@ -196,31 +196,102 @@ ggplot(sector_long, aes(x = sector, y = price, fill = price_type)) +
   theme(legend.position = "top")
 ```
 
-DESCRIPTION
+In the chart above you can visualize what low-income families pay vs. the Sticker price (price before aid) in For-profit universities, Private non-profit, and Public universities ($8,266 public, $19,359 private, $23,297 for-profit). Low-income families pay considerably less at all types of institutions compared to the original price, but especially in public universities. You can also see that the type of university that provides the least amount of aid is the For-profit, and the Public universities provide the most aid.
+
+## Analysis: Are High-Mobility Colleges Cheaper?
+
+I split the colleges into 3 tiers by mobility rate and then compared their net average price. 
+
+- Bottom 25%
+- Middle 50%
+- Top 25%
 
 ```{r}
-#| label: fig-mix
-#| fig-cap: "Share of public, private and for-profit colleges in each mobility tier"
+#| label: tbl-tiers
+#| tbl-cap: "Net price by mobility tier (families earning $0-30k)"
 
-# For each tier, what share of colleges is each sector?
-sector_mix <- cost_data |>
-  count(tier, sector) |>
+# Average net price per tier, with a 95% confidence interval
+by_tier <- cost_data |>
   group_by(tier) |>
-  mutate(share = n / sum(n))
+  summarize(n      = n(),
+            mean   = mean(net_price_low),
+            se     = sd(net_price_low) / sqrt(n),
+            lo     = mean - 1.96 * se,
+            hi     = mean + 1.96 * se,
+            median = median(net_price_low))
 
-ggplot(sector_mix, aes(x = tier, y = share, fill = sector)) +
-  geom_col(width = 0.6) +
-  scale_y_continuous(labels = percent) +
-  scale_fill_manual(values = c("Public" = "#0b4aa2",
-                               "Private nonprofit" = "#c2185b",
-                               "For-profit" = "#f9a825")) +
-  labs(title = "The middle tier has the most public colleges",
-       x = NULL, y = "Share of colleges in tier", fill = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+by_tier |>
+  transmute(Tier = tier,
+            Colleges = n,
+            `Average net price` = dollar(round(mean)),
+            `95% CI` = paste(dollar(round(lo)), "to", dollar(round(hi))),
+            `Median net price` = dollar(round(median))) |>
+  kable()
 ```
 
 DESCRIPTION
+
+```{r}
+#| label: fig-tiers
+#| fig-cap: "Average net price by mobility tier. Error bars show 95% confidence intervals."
+
+ggplot(by_tier, aes(x = tier, y = mean, fill = tier)) +
+  geom_col(width = 0.55) +
+  geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.12) +
+  geom_text(aes(y = hi, label = paste0(dollar(round(mean)), "\n(n=", n, ")")),
+            vjust = -0.3, size = 3.5, fontface = "bold") +
+  scale_fill_manual(values = c("#7f93ad", "#8d939c", "#0b4aa2"), guide = "none") +
+  scale_y_continuous(labels = dollar, limits = c(0, 20000)) +
+  labs(title = "Are high-mobility colleges more affordable for low-income students?",
+       x = NULL, y = "Average net price after aid") +
+  theme_minimal(base_size = 12)
+```
+
+DESCRIPTION
+
+```{r}
+#| label: t-test
+
+# Is the difference between high and low mobility real, or just chance?
+t_result <- t.test(net_price_low ~ tier,
+                   data = cost_data |> filter(tier != "Middle 50%") |> droplevels())
+t_result
+```
+
+In the code above we get the T-test and it gave a result of p=0.91, this means that there is no significant difference between high-mobility and low-mobility colleges. As you can see both cost about the same with a very small monetary difference of \$66  between high-mobility and low-mobility colleges ($14,319 vs. $14,385). 
+
+## Checking Within Each Type of College
+
+```{r}
+#| label: tbl-within
+#| tbl-cap: "Median net price by sector and mobility tier"
+
+# Compare tiers within each type of college (public vs public, private vs private)
+cost_data |>
+  group_by(sector, tier) |>
+  summarize(Colleges = n(),
+            `Median net price` = dollar(round(median(net_price_low))),
+            .groups = "drop") |>
+  rename(Sector = sector, Tier = tier) |>
+  kable()
+```
+
+DESCRIPTION
+
+## Discussion
+
+### So what does this mean?
+The cost and the mobility of a college are not connected. A college can be good at helping low-income students move up and still not be a cheaper college. High-mobility colleges are not charging low-income students more, so when they join the workforce and get higher earnings, they won't be affected by a more expensive education cost.
+
+### Limitations
+
+The net price only covers first-time students who are full-time and receive aid, so transfer and part-time students are not taken into account. Also, Chetty’s data is reliable since it comes from tax records, but it covers people who went to college around 2000, so mobility today may be different. 
+
+So after analyzing the cost, since high-mobility colleges don't cost more to low-income families, the higher earnings the students get after graduating are not cancelled out by higher prices.
+
+## Conclusion
+
+
 
 ## AI Usage Statement
 
