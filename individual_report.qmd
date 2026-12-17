@@ -137,7 +137,7 @@ In the code above I merged both the Scorecard and Chetty by matching the college
 
 ## data Quality
 
-description
+Before analyzing the data I checked that the net prices made sense and also what data would be lost after doing the merge. I found that only 41 main campuses were missing a net price, and out of 2,202 colleges only 1,948 matched with the Scorecard, but this is because the institutions either closed or they merged with another college. Some colleges have very low prices and some even close to \$0, but none have a negative price, which means the information looks reasonable and a close to \$0 price can be due to some wealthy colleges covering most of the costs for low income students. After checking the data and cleaning/merging, I was left with a sample of 1,907 colleges.
 
 ```{r}
 #| label: tbl-quality
@@ -165,6 +165,62 @@ quality_checks <- tibble(
 
 kable(quality_checks, format.args = list(big.mark = ","))
 ```
+
+## Exploring the Data 
+
+```{r}
+#| label: fig-sector
+#| fig-cap: "Median net price after aid vs. sticker price, by sector"
+
+# Median net price and sticker price for each type of college
+sector_summary <- cost_data |>
+  group_by(sector) |>
+  summarize(net     = median(net_price_low),
+            sticker = median(COSTT4_A, na.rm = TRUE))
+
+# Long format so both prices can be plotted side by side
+sector_long <- sector_summary |>
+  pivot_longer(c(net, sticker), names_to = "price_type", values_to = "price") |>
+  mutate(price_type = if_else(price_type == "net",
+                              "Net price (families $0-30k)", "Sticker price"))
+
+ggplot(sector_long, aes(x = sector, y = price, fill = price_type)) +
+  geom_col(position = "dodge", width = 0.7) +
+  geom_text(aes(label = dollar(round(price))),
+            position = position_dodge(width = 0.7), vjust = -0.4, size = 3.3) +
+  scale_fill_manual(values = c("#0b4aa2", "#bdbdbd")) +
+  scale_y_continuous(labels = dollar) +
+  labs(title = "What low-income families pay vs. the sticker price",
+       x = NULL, y = "Median price per year", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+DESCRIPTION
+
+```{r}
+#| label: fig-mix
+#| fig-cap: "Share of public, private and for-profit colleges in each mobility tier"
+
+# For each tier, what share of colleges is each sector?
+sector_mix <- cost_data |>
+  count(tier, sector) |>
+  group_by(tier) |>
+  mutate(share = n / sum(n))
+
+ggplot(sector_mix, aes(x = tier, y = share, fill = sector)) +
+  geom_col(width = 0.6) +
+  scale_y_continuous(labels = percent) +
+  scale_fill_manual(values = c("Public" = "#0b4aa2",
+                               "Private nonprofit" = "#c2185b",
+                               "For-profit" = "#f9a825")) +
+  labs(title = "The middle tier has the most public colleges",
+       x = NULL, y = "Share of colleges in tier", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+DESCRIPTION
 
 ## AI Usage Statement
 
