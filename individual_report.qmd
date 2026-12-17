@@ -11,12 +11,42 @@ execute:
   message: false
 ---
 
-## Introduction:
-teams oq
+## Introduction
 
-my sq
+For many low-income students, college is the way to change the path of their lives and aim for a better future, not only for themselves but for their families and generations to come. The goal is to get the balance between the best education and least amount of student debt that will follow years after graduation.
 
-preview
+Students and families struggle to make the decision of which college to attend while keeping cost and opportunity in mind.
+
+Rankings like Chetty's Mobility Report Cards and Third Way's Economic Mobility Index show which colleges help students move up, but don't fully account for cost and debt.
+
+So our team's question is: *Which colleges actually help low-income students move up the income ladder today, and is it worth it once you factor in cost and debt?*
+
+The specific question I focused on was: *How much do students from low-income families earning \$0-30k actually pay after aid? And are high-mobility colleges more affordable than others?*
+
+
+::: {.callout-note}
+
+## Summary of Findings 
+
+#### Approach: 
+We merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.
+
+#### Findings: 
+
+I discovered that high-mobility colleges cost the same as low-mobility colleges.
+- \$12,430 is the median net price after aid for families that earn \$0-30k. This is less than half of the sticker price of \$27,981 (before aid).
+
+- \$66 is the monetary difference between high-mobility and low-mobility colleges (\$14,319 vs. \$14,385). The t-test gave p=0.91 and found there is not a significant difference.
+
+- What really changes the price is whether the college is public or private. Low-income families pay about \$8,300 at public colleges vs. \$19,400 at private nonprofits. Even when comparing colleges of the same type, high-mobility colleges were not cheaper.
+
+#### Meaning:
+The cost and the mobility of a college are not connected. A college can be good at helping low-income students move up and still not be a cheaper college. High-mobility colleges are not charging low-income students more, so when they join the workforce and get higher earnings, they won't be affected by a more expensive education cost.
+
+#### Limitations: 
+The net price only covers first-time students who are full-time and receive aid, so transfer and part-time students are not taken into account. Also, Chetty’s data is reliable since it comes from tax records, but it covers people who went to college around 2000, so mobility today may be different. 
+:::
+
 
 
 
