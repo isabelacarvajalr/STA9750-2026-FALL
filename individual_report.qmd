@@ -25,13 +25,14 @@ So our team's question is: *Which colleges actually help low-income students mov
 
 The specific question I focused on was: *How much do students from low-income families earning \$0-30k actually pay after aid? And are high-mobility colleges more affordable than others?*
 
+This matters because a college that helps students move up the income ladder is only useful to low-income families if they can actually afford to go there.
 
 ::: {.callout-note}
 
 ## Summary of Findings 
 
 #### Approach: 
-I merged the College Scorecard with Table 1 (mobility outcomes)of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%) , middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.
+I merged the College Scorecard with Table 1 (mobility outcomes) of the Mobility Report Card. For the cost analysis, I only kept the main campus of colleges that had multiple campuses (so no college was counted more than once) and that had net price data (1,907). Then I split the colleges into 3 tiers: low mobility (the bottom 25%), middle (50%), and high mobility (the top 25%). I compared the average net price of each tier and checked with a t-test whether the difference between low- and high-mobility colleges was real.
 
 #### Findings: 
 
@@ -200,7 +201,7 @@ In the chart above you can visualize what low-income families pay vs. the Sticke
 
 ## Analysis: Are High-Mobility Colleges Cheaper?
 
-I split the colleges into 3 tiers by mobility rate and then compared their net average price. 
+To answer the second part of my question, I ranked all 1,907 colleges by their mobility rate and split them into 3 tiers, the same way the rest of my team did, so our results can be compared. Then I compared the average net price of each tier.
 
 - Bottom 25%
 - Middle 50%
@@ -283,9 +284,13 @@ To have a better idea of whether high-mobility colleges are cheaper than low-mob
 ### So what does this mean?
 The cost and the mobility of a college are not connected. A college can be good at helping low-income students move up and still not be a cheaper college. High-mobility colleges are not charging low-income students more, so when they join the workforce and get higher earnings, they won't be affected by a more expensive education cost.
 
+A good example is CUNY. All of the CUNY colleges in my data are in the high-mobility tier, and they cost low-income families less than about \$3,300 per year after aid, some even under \$1,500. This shows that a college can help students move up and still be affordable, mostly because it is public.
+
 ### Limitations
 
 The net price only covers first-time students who are full-time and receive aid, so transfer and part-time students are not taken into account. Also, Chetty’s data is reliable since it comes from tax records, but it covers people who went to college around 2000, so mobility today may be different. 
+
+Another limitation is that the data shows averages for each college, so it does not show differences between majors or between individual students. Two students at the same college can pay very different prices depending on their aid. My sample also includes community colleges, which are much cheaper than four-year colleges, so this can make public colleges look even cheaper. Finally, this analysis only shows that price and mobility are not connected, but it does not explain why.
 
 So after analyzing the cost, since high-mobility colleges don't cost more to low-income families, the higher earnings the students get after graduating are not cancelled out by higher prices.
 
